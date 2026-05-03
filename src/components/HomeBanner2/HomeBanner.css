@@ -1,0 +1,71 @@
+/* Section */
+.health-section {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+/* Heading */
+.mainhead1{
+  -webkit-text-stroke: 1px var(--col1);
+  color: green;
+  font-size: 5rem;
+  font-weight: 900;
+  text-align: center;
+  
+}
+
+/* Paragraph */
+.para1 {
+    max-width: 800px;
+    margin: auto;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Grid */
+.health-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Card */
+.health-card {
+    width: 280px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.health-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Image */
+.health-image img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* Content */
+.health-content {
+    padding: 15px;
+    text-align: left;
+}
+
+.health-content h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #222;
+}
+
+.health-content p {
+    font-size: 13px;
+    color: #555;
+}

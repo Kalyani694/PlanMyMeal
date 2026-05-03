@@ -1,5 +1,6 @@
 body {
   margin: 0;
+   background: linear-gradient(180deg, #f8fafc, #eef2f7);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -11,3 +12,6 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+.theme-summer { --primary: #f97316; }
+.theme-winter { --primary: #0284c7; }
+.theme-monsoon { --primary: #0f766e; }

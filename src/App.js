@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Home from "./components/Home/Home";
+import SummerMeal from "./components/Summer/SummerMeal";
+import MansoonMeal from "./components/Mansoon/MansoonMeal";
+import WinterMeal from "./components/Winter/WinterMeal";
+import Navbar from "./components/Navbar/Navbar";
+
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <Routes>
+       
+        <Route path="/" element={<Home />} />
+        <Route path="/summer" element={<SummerMeal />} />
+        <Route path="/monsoon" element={<MansoonMeal />} />
+        <Route path="/winter" element={<WinterMeal/>} />
+      </Routes>
+    </Router>
   );
 }
 

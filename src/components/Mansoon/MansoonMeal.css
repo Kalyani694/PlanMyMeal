@@ -1,0 +1,171 @@
+/* 🌧️ PAGE BASE */
+.theme-summer { --primary: #f97316; }
+.theme-winter { --primary: #0284c7; }
+.theme-monsoon { --primary: #0f766e; }
+.monsoon-page {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: 40px 20px;
+    text-align: center;
+
+    background: linear-gradient(180deg, #e6fffa, #ccfbf1);
+}
+
+/* 🌧️ Rain Image Layer */
+.monsoon-page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("https://www.metlink.org/wp-content/uploads/2020/11/pexel-images-rain-after-the-rain-a-drop-of-drop-of-rain-50677-scaled.jpeg");
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0.2;
+
+    animation: rainMove 12s ease-in-out infinite;
+
+    z-index: 0;
+}
+
+/* 🌫️ Soft Fog Overlay */
+.monsoon-page::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+
+    z-index: 1;
+}
+
+/* ✅ Keep content above */
+.monsoon-page * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 🌧️ Heading */
+.monsoon-page h1 {
+    font-size: 36px;
+    color: #0f766e;
+    margin-bottom: 10px;
+}
+
+/* 🌧️ Subtitle */
+.monsoon-page p {
+    color: #475569;
+    margin-bottom: 30px;
+}
+
+/* 📦 Grid */
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+/* Toggle (same as summer) */
+.meal-toggle {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.meal-toggle button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #e5e7eb;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.meal-toggle button.active {
+    background: #0f766e;
+    color: white;
+}
+
+/* Day badge */
+.day-badge {
+    position: absolute;
+    top: -12px;
+    left: 15px;
+    background: #0f766e;
+    color: white;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+/* Table */
+.meal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.meal-table tr {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.meal-table td:first-child {
+    font-weight: 600;
+    color: #0f766e;
+    width: 35%;
+    padding: 8px 0;
+}
+
+.meal-table td:last-child {
+    font-size: 14px;
+    color: #334155;
+    padding: 8px 0;
+}
+/* 🍽️ Card */
+.meal-card {
+    padding: 20px;
+    border-radius: 15px;
+
+    /* glass effect */
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+
+    text-align: left;
+    transition: 0.3s;
+}
+
+/* Hover */
+.meal-card:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+/* Day title */
+.meal-card h2 {
+    color: #0f766e;
+    margin-bottom: 10px;
+}
+
+/* Text */
+.meal-card p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: #334155;
+}
+
+/* 🌧️ Animation */
+@keyframes rainMove {
+    0% {
+        transform: translateY(-2%);
+    }
+    50% {
+        transform: translateY(2%);
+    }
+    100% {
+        transform: translateY(-2%);
+    }
+}

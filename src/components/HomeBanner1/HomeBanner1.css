@@ -1,0 +1,159 @@
+/* Container */
+.meter {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+/* Card Layout */
+.card {
+    display: flex;
+    width: 350px;
+    height: 140px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Hover Effect */
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+/* Image Section */
+.card-image {
+    width: 40%;
+    height: 100%;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Content Section */
+.card-content {
+    width: 60%;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 1;
+}
+
+.card-content h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.card-content p {
+    font-size: 13px;
+    color: #555;
+}
+
+/* ===================== */
+/* 🌞 SUMMER - SUN RAYS */
+/* ===================== */
+.card.summer {
+    background: linear-gradient(135deg, #ffe38d, #ffb784);
+}
+
+.card.summer::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: repeating-conic-gradient(
+        rgba(255,255,255,0.2) 0deg 10deg,
+        transparent 10deg 20deg
+    );
+    animation: rotateSun 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotateSun {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===================== */
+/* 🌧️ MONSOON - RAIN */
+/* ===================== */
+/* 🌧️ MONSOON - IMPROVED IMAGE RAIN */
+.card.monsoon {
+    background: linear-gradient(135deg, #b1ff7d, #7effc7);
+    position: relative;
+    overflow: hidden;
+}
+
+/* rain layer */
+.card.monsoon::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    
+    background-image: url("https://www.metlink.org/wp-content/uploads/2020/11/pexel-images-rain-after-the-rain-a-drop-of-drop-of-rain-50677-scaled.jpeg");
+    
+    /* IMPORTANT FIXES */
+    background-size: cover;          /* show full image nicely */
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.25;
+
+    /* smooth rain movement */
+    animation: rainMove 8s linear infinite;
+}
+
+/* animation */
+@keyframes rainMove {
+    0% {
+        transform: translateY(-5%);
+    }
+    50% {
+        transform: translateY(5%);
+    }
+    100% {
+        transform: translateY(-5%);
+    }
+}
+
+/* ===================== */
+/* ❄️ WINTER - SNOW */
+/* ===================== */
+.card.winter {
+    background: linear-gradient(135deg, #80fff4, #7ed6ff);
+}
+
+.card.winter::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(white 2px, transparent 2px);
+    background-size: 20px 20px;
+    animation: snow 5s linear infinite;
+    opacity: 0.5;
+    z-index: 0;
+}
+
+@keyframes snow {
+    from { transform: translateY(-20px); }
+    to { transform: translateY(20px); }
+}
+
+/* Ensure content stays above effects */
+.card * {
+    position: relative;
+    z-index: 1;
+}

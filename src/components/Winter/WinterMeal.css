@@ -1,0 +1,130 @@
+/* 🌈 THEME VARIABLES */
+.theme-summer { --primary: #f97316; }
+.theme-winter { --primary: #0284c7; }
+.theme-monsoon { --primary: #0f766e; }
+
+/* ❄️ Page */
+.winter-page {
+    min-height: 100vh;
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(180deg, #e0f2fe, #bae6fd);
+}
+
+/* Header */
+.winter-header h1 {
+    font-size: 40px;
+    font-weight: 700;
+
+    /* ✅ use variable */
+    background: linear-gradient(90deg, var(--primary), #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.winter-header p {
+    color: #475569;
+    margin-top: 10px;
+    margin-bottom: 40px;
+}
+
+/* Toggle */
+.winter-meal-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+     margin-bottom: 40px;
+}
+
+.winter-meal-toggle button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #e2e8f0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* ✅ FIXED selector */
+.winter-meal-toggle button.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Grid */
+.winter-meal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Card */
+.winter-meal-card {
+    position: relative;
+    min-height: 260px;
+    padding: 25px;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    text-align: left;
+
+    transition: 0.3s;
+}
+
+.winter-meal-card:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+/* ✅ FIX: match JSX */
+.day-badge {
+    position: absolute;
+    top: -12px;
+    left: 15px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+/* Table */
+.winter-meal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.winter-meal-table tr {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.winter-meal-table td:first-child {
+    font-weight: 600;
+    color: var(--primary);
+    width: 35%;
+    padding: 10px 0;
+}
+
+.winter-meal-table td:last-child {
+    font-size: 14px;
+    color: #334155;
+    padding: 10px 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .winter-meal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .winter-meal-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,136 @@
+/* 🌈 THEME VARIABLES */
+.theme-summer { --primary: #f97316; }
+.theme-winter { --primary: #0284c7; }
+.theme-monsoon { --primary: #0f766e; }
+
+/* 🌞 Page */
+.summer-page {
+    min-height: 100vh;
+    padding: 50px 20px;
+    text-align: center;
+
+    background: linear-gradient(180deg, #fff7ed, #fde68a);
+}
+
+/* Header */
+.summer-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+
+    /* ✅ dynamic color */
+    background: linear-gradient(90deg, var(--primary), #fb923c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.summer-header p {
+    color: #475569;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* Toggle */
+.meal-toggle {
+    margin-top: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.meal-toggle button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    background: #e2e8f0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.meal-toggle button.active {
+    background: var(--primary);  /* ✅ dynamic */
+    color: white;
+}
+
+/* GRID */
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* CARD */
+.meal-card {
+    position: relative;
+    min-height: 260px;
+    padding: 25px;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    text-align: left;
+
+    transition: 0.3s;
+}
+
+.meal-card:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+/* Day badge */
+.day-badge {
+    position: absolute;
+    top: -12px;
+    left: 15px;
+    background: var(--primary); /* ✅ dynamic */
+    color: white;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+}
+
+/* TABLE */
+.meal-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.meal-table tr {
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.meal-table td:first-child {
+    font-weight: 600;
+    color: var(--primary); /* ✅ dynamic */
+    width: 35%;
+    padding: 10px 0;
+}
+
+.meal-table td:last-child {
+    font-size: 14px;
+    color: #334155;
+    padding: 10px 0;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .meal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .meal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summer-header h1 {
+        font-size: 28px;
+    }
+}
